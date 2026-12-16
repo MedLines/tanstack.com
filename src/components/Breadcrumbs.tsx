@@ -44,13 +44,12 @@ export function Breadcrumbs({
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+      <div className="flex items-baseline justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
         {items ? (
           <nav aria-label="Breadcrumb" className="min-w-0">
             <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               {items.map((item, index) => (
                 <li key={item.to} className="min-w-0 flex gap-2">
-                  {index > 0 && <span aria-hidden="true">/</span>}
                   {index === items.length - 1 ? (
                     <span aria-current="page" className="break-words">
                       {item.label}
@@ -65,6 +64,9 @@ export function Breadcrumbs({
                     >
                       {item.label}
                     </Link>
+                  )}
+                  {index < items.length - 1 && (
+                    <span aria-hidden="true">/</span>
                   )}
                 </li>
               ))}
