@@ -555,7 +555,7 @@ export function DocNavigation() {
   if (!prevItem && !nextItem) return null
 
   return (
-    <div className="sticky flex items-stretch bottom-2 z-10 right-0 text-[10px] sm:text-xs md:text-sm print:hidden">
+    <div className="sticky flex items-stretch bottom-0 z-10 right-0 py-2 border-t border-gray-200 dark:border-gray-800 bg-[#fdfdfd] dark:bg-[#0a0a0a] max-sm:-mx-4 max-sm:px-4 text-[10px] sm:text-xs md:text-sm print:hidden">
       <div className="flex-1 flex justify-start">
         {prevItem ? (
           <DocNavigationCard
